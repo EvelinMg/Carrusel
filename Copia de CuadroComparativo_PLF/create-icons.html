@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generador de Iconos</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo gradiente
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Círculo central
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/3, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Icono de móvil
+            const iconSize = size * 0.3;
+            const x = (size - iconSize) / 2;
+            const y = (size - iconSize) / 2;
+            
+            ctx.fillStyle = 'white';
+            ctx.fillRect(x, y, iconSize, iconSize * 1.6);
+            
+            // Pantalla del móvil
+            ctx.fillStyle = '#667eea';
+            ctx.fillRect(x + iconSize * 0.1, y + iconSize * 0.2, iconSize * 0.8, iconSize * 1.2);
+            
+            // Botón home
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(size/2, y + iconSize * 1.5, iconSize * 0.1, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        
+        createIcon('canvas192', 192);
+        createIcon('canvas512', 512);
+        
+        // Función para descargar
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Botones de descarga
+        document.body.innerHTML += '<br><button onclick="downloadIcon(\'canvas192\', \'icon-192.png\')">Descargar Icono 192x192</button>';
+        document.body.innerHTML += '<br><button onclick="downloadIcon(\'canvas512\', \'icon-512.png\')">Descargar Icono 512x512</button>';
+    </script>
+</body>
+</html>

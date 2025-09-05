@@ -1,0 +1,13 @@
+{
+  "name": "carrusel-movil",
+  "version": "1.0.0",
+  "description": "Carrusel de Computación Móvil",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
